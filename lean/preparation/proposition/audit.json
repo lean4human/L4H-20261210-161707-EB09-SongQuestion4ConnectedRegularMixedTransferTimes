@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set fails zero membership, and a singleton containing zero passes the finite-input and zero-membership requirements.",
+      "clause": "admissible-domain",
+      "conclusion": "These set conditions describe exactly the input domain in the first sentence of Question 4 and occur on the admissibility side of the equivalence.",
+      "definitions": "AddCircle (1 : ℝ) is the additive quotient of the real line by the integers, and its zero is the residue of real time zero.",
+      "dependencies": "Theorem 1.1 and the first sentence of Question 4 identify the circle and finite input, and Section 1 introduces the normalized class and its zero.",
+      "hypotheses": "Finiteness and membership of zero are the two standing input assumptions in the introduction to Theorem 1.1 and Question 4.",
+      "nonvacuity": "The zero singleton also satisfies the rational cosine condition, since all its real representatives differ by integers.",
+      "quantifiers": "The target ranges over every subset of the real unit circle and tests finiteness and zero membership inside the admissibility predicate.",
+      "scope_and_credit": "Xingkun Song supplied this input convention for both branches of Question 4. The registered target uses the first branch alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two residues coincide, their difference is integral and the cosine has value one even when the real representatives differ.",
+      "clause": "pairwise-rational-cosine",
+      "conclusion": "Equality of the real cosine to the real coercion of some rational is exactly membership of that cosine in the rationals in condition (iv).",
+      "definitions": "The real cosine has period two pi, so changing either representative by an integer gives exactly the same cosine.",
+      "dependencies": "Theorem 1.1(iv) supplies the factor two pi and the pairwise condition. The normalization convention uses real time modulo one.",
+      "hypotheses": "Both residue memberships are required before testing the cosine. Finiteness and zero membership are the preceding conjuncts.",
+      "nonvacuity": "At residues zero and one half the cross cosine is minus one and the equal-residue cosine is one, so the two-point example passes.",
+      "quantifiers": "The Lean formula quantifies over every pair of real representatives whose residues belong to the set and requires a rational witness for each pair.",
+      "scope_and_credit": "This is Song’s condition (iv) for arbitrary admissible real residues. The phase-minus-one criterion and the Cayley grids concern other scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries permit absent edges, the diagonal forbids loops, and opposite imaginary signs encode one directed arc on the unordered pair.",
+      "clause": "mixed-adjacency",
+      "conclusion": "The resulting matrix predicate represents exactly the finite simple unweighted mixed graphs in Sections 1 and 2.",
+      "definitions": "Conjugate transpose equality gives conjugate entries in opposite positions. The values zero, one and the two imaginary units encode absence, an undirected edge and the two arc orientations.",
+      "dependencies": "Section 1 gives the default finite simple unweighted domain, and Section 2 gives the Hermitian matrix and distinguishes weighted intermediate models.",
+      "hypotheses": "The common matrix is complex, finite and Hermitian, with a zero diagonal and the four specified entry values. A zero diagonal satisfies the entry restriction automatically.",
+      "nonvacuity": "The Hermitian adjacency of a single undirected edge has off-diagonal entries both equal to one, so admissible matrices exist.",
+      "quantifiers": "The adjacency test ranges over each diagonal index and every ordered pair of vertices in the same finite index set.",
+      "scope_and_credit": "The adjacency convention is Song’s convention from Section 2, which cites the earlier Hermitian adjacency literature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty vertex type cannot supply a source. A one-vertex simple graph is stationary, so it fails the least-positive-return test.",
+      "clause": "connected-regular-support",
+      "conclusion": "The witness has connected regular underlying degree as demanded in the first sentence of Question 4.",
+      "definitions": "The SimpleGraph records the undirected nonzero support of the Hermitian matrix and IsRegularOfDegree gives one common vertex degree.",
+      "dependencies": "Section 1 fixes the degree and connectivity convention, Section 2 explains matrix support, and Question 4 adds regularity.",
+      "hypotheses": "Connectivity and regularity must hold for that same support graph, with the same finite vertex type as the matrix and source.",
+      "nonvacuity": "The two-vertex single-edge graph has connected support and gives a regular underlying graph of degree one.",
+      "quantifiers": "Realizability chooses a natural order and a degree, and the support condition relates adjacency and matrix entries for every pair of indices.",
+      "scope_and_credit": "The regular mixed graph classification is the first branch. The second branch adds the separate oriented Cayley requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the exponential is the identity. Negative times are allowed, and the column convention also allows asymmetric first positive transfer times.",
+      "clause": "transfer-amplitude",
+      "conclusion": "For a unitary matrix a column with a modulus-one entry is a unit phase times the corresponding coordinate vector, exactly Song’s transfer relation.",
+      "definitions": "The matrix exponential uses the scalar minus i times t. The entry in destination row b and source column a has complex modulus one.",
+      "dependencies": "Song’s Section 2 defines the exponential and explicitly identifies vector transfer up to phase with the modulus-one entry test.",
+      "hypotheses": "When this predicate is used in realizability, H satisfies the Hermitian adjacency condition, yielding unitary evolution for real time.",
+      "nonvacuity": "The identity at time zero certifies self-transfer for every source and shows that the definition includes an actual transfer.",
+      "quantifiers": "The transfer predicate takes any real time and two indexed vertices of the same graph, with the source first in its arguments.",
+      "scope_and_credit": "Section 2 supplies the unitary transfer convention for mixed graphs. The choice of an oriented phase-plus-one witness belongs to the written sufficiency proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a stationary source every positive time is a return, so no least positive return exists. A source without a positive return also fails the predicate.",
+      "clause": "least-positive-return",
+      "conclusion": "The least return identifies Song’s minimum vertex period, and a source with a least positive return is nonstationary because half that time fails to return.",
+      "definitions": "A return is transfer from a to itself, measured by the diagonal entry in the source column and allowing every complex phase of modulus one.",
+      "dependencies": "Section 2 derives the discrete return group from the eigenvalue support of a nonstationary periodic source. The Lean definition directly uses its least positive element.",
+      "hypotheses": "Membership enforces T greater than zero and return at T. Minimality excludes every smaller positive coordinate-line return.",
+      "nonvacuity": "For the unweighted graph with one undirected edge the diagonal amplitude is cos(t), giving least positive return pi with phase minus one.",
+      "quantifiers": "The witness chooses one real T, and IsLeast makes it a member of the positive return set and lower bounds every member of that set.",
+      "scope_and_credit": "Song’s mixed graph definition allows a vertex return with arbitrary phase, with periodicity imposed at the chosen source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero reaches the source, and times differing by integer periods collapse to one circle element. Irrational residues and singleton classes stay in scope.",
+      "clause": "complete-normalized-set",
+      "conclusion": "Equality with the full set-builder image enforces every prescribed normalized time and excludes additional times outside the prescribed set.",
+      "definitions": "First divide the real transfer time by the least positive period T, then take its class modulo the integers in AddCircle.",
+      "dependencies": "Section 1 defines the normalized times and Section 2, including Lemma 2.2, relates all real transfer times to the residue indexed by each target.",
+      "hypotheses": "The same matrix, source and least return are used for every residue. The finite vertex set V in the manuscript is Fin n in the Lean witness.",
+      "nonvacuity": "Self-transfer at time zero always supplies residue zero. A one-edge graph additionally transfers to its other vertex at normalized time one half.",
+      "quantifiers": "The right-hand set includes a residue exactly when there exist a real time and a destination vertex witnessing transfer from the fixed source.",
+      "scope_and_credit": "This is the complete normalized schedule in Song’s Question 4, with a fixed source and every real transfer to any vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every realized schedule is finite because each destination determines one residue modulo the least return. Self-transfer supplies zero, so extending the equivalence to all subsets is faithful.",
+      "clause": "classification",
+      "conclusion": "The forward direction asserts every admissible set has a regular mixed realization. The reverse direction asserts every such complete schedule is admissible.",
+      "definitions": "Admissibility combines membership of zero, finiteness and pairwise rational cosines. Realizability requires the entire schedule in the connected regular graph domain.",
+      "dependencies": "For the written answer, use Song (iv) to (ii), the fixed Trureturing regularization, then Song (i) to (iv) for necessity. The target imports Mathlib for definitions.",
+      "hypotheses": "The only restrictions are the registered admissibility conditions and the witness conditions. The theorem’s oriented-existence result serves as a proof dependency.",
+      "nonvacuity": "The one-edge graph realizes the two-point set containing zero and one half, giving a witness where both sides of the equivalence hold.",
+      "quantifiers": "Every subset of the real circle is tested by an equivalence. The graph, adjacency, source, degree and least period are existential witnesses on the realization side.",
+      "scope_and_credit": "Song posed the first branch in his preprint. The later dossier records the combined written deduction and the fixed Lean regularization supplies its lift step.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "781bc2bdda62bcc94a6419f2a1c906f6e9d0b738014ac54f7b5630ca5f66ff5b",
+  "repository": "lean4human/L4H-20261210-161707-EB09-SongQuestion4ConnectedRegularMixedTransferTimes",
+  "reviewer_operation": "site-review-y8pFt3Wozbz5FEy8YfuRVrzZgJCJ77z0VRRXzVSp_-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 4’s first sentence, Theorem 1.1(iv), Section 1 and Section 2 including Lemma 2.2 account for every clause of the frozen manuscript. The target preserves the finite input and zero, the pairwise cosine test, the finite simple unweighted matrix convention, connected regular support, unit-modulus transfer, least positive vertex return and equality with the image of all real transfer times. Finiteness and zero on the realization side follow from the per-destination residue rule and self-transfer. The adjacent oriented Cayley sentence remains a separate question. The later written deduction preserves Song’s authorship and the scope of the fixed Trureturing lift.",
+  "source_digest": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8",
+  "target_id": "proposition"
+}

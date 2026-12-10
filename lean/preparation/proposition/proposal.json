@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Classify the finite sets $\\Lambda\\subseteq\\mathbb R/\\mathbb Z$ containing $0$",
+      "id": "admissible-domain",
+      "lean_fragment": "/-- Real time modulo the minimum vertex period, rescaled to the unit circle. -/\nabbrev SongRegularMixedTimeCircle := AddCircle (1 : ℝ)\n\n/-- The finite-input and rational cosine conditions of Song's Theorem 1.1(iv). -/\ndef songRegularMixedAdmissible (Λ : Set SongRegularMixedTimeCircle) : Prop :=\n  Λ.Finite ∧ 0 ∈ Λ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\cos(2\\pi(x-y))\\in\\mathbb Q\\qquad(x,y\\in\\Lambda)",
+      "id": "pairwise-rational-cosine",
+      "lean_fragment": "∀ x y : ℝ, (x : SongRegularMixedTimeCircle) ∈ Λ →\n      (y : SongRegularMixedTimeCircle) ∈ Λ →\n      ∃ q : ℚ, Real.cos (2 * Real.pi * (x - y)) = (q : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hermitian adjacency matrix $H$ has zero diagonal and off-diagonal entries in $\\{0,1,\\mathrm i,-\\mathrm i\\}$, with $H_{ba}=\\overline{H_{ab}}$.",
+      "id": "mixed-adjacency",
+      "lean_fragment": "def songRegularMixedAdjacency {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  Hᴴ = H ∧ (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Connectivity and regularity refer to the underlying undirected graph, whose vertices all have the same degree.",
+      "id": "connected-regular-support",
+      "lean_fragment": "(∀ x y : Fin n, G.Adj x y ↔ H x y ≠ 0) ∧\n    G.Connected ∧ G.IsRegularOfDegree d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The unitary evolution is $U_H(t)=\\exp(-\\mathrm i tH)$.",
+      "id": "transfer-amplitude",
+      "lean_fragment": "let U : Matrix (Fin n) (Fin n) ℂ :=\n    NormedSpace.exp ((-(t : ℂ) * Complex.I) • H)\n  ‖U b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its minimum vertex period $T$ is the least positive real $t$ such that $|U_H(t)_{aa}|=1$, which allows any unit-modulus return phase.",
+      "id": "least-positive-return",
+      "lean_fragment": "IsLeast {t : ℝ | 0 < t ∧ songRegularMixedTransfer H a a t} T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Lambda=\\bigl\\{\\,t/T+\\mathbb Z\\mid t\\in\\mathbb R,\\ \\exists b\\in V,\\ |U_H(t)_{ba}|=1\\,\\bigr\\}.",
+      "id": "complete-normalized-set",
+      "lean_fragment": "Λ = {r | ∃ t : ℝ, (∃ b : Fin n, songRegularMixedTransfer H a b t) ∧\n      ((t / T : ℝ) : SongRegularMixedTimeCircle) = r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the classification that precisely the finite sets containing $0$ and satisfying\n$$\n\\cos(2\\pi(x-y))\\in\\mathbb Q\\qquad(x,y\\in\\Lambda)\n$$\nare realizable in this way.",
+      "id": "classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ Λ : Set SongRegularMixedTimeCircle,\n    songRegularMixedAdmissible Λ ↔ songRegularMixedRealizable Λ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89772313f8a45c578fd05fe9b24614a0bddcda14",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the first sentence of Question 4 as an equivalence between pairwise rational cosines on a finite circle set containing zero and exact realization by a connected regular mixed graph at a nonstationary periodic source.",
+      "credit": "Xingkun Song posed the question and proved the two general implications in Theorem 1.1. The Trureturing contributors supplied the regularization of an oriented witness and recorded the combined written deduction in the fixed dossier.",
+      "motivation": "Determine which complete normalized transfer schedules persist when the realizing mixed graph must have uniform underlying degree.",
+      "statement": "Classify the finite sets $\\Lambda\\subseteq\\mathbb R/\\mathbb Z$ containing $0$ and satisfying the rational cosine condition in Theorem 1.1(iv) that occur as the entire normalized perfect state transfer time set of a nonstationary periodic vertex in a connected regular mixed graph.\n\nProve the classification that precisely the finite sets containing $0$ and satisfying\n$$\n\\cos(2\\pi(x-y))\\in\\mathbb Q\\qquad(x,y\\in\\Lambda)\n$$\nare realizable in this way.",
+      "title": "Song’s Question 4 on normalized transfer times of connected regular mixed graphs"
+    },
+    "zh": {
+      "contribution": "将问题 4 第一句写成双向分类。圆周上含零的有限集满足两两余弦有理性，当且仅当它恰为某个连通正则混合图中非平稳周期顶点的完整归一化转移时刻集合。",
+      "credit": "Xingkun Song 提出该问，并在定理 1.1 证明一般混合图的必要性和连通有向图的存在性。Trureturing 贡献者证明了已有有向实现的正则化，并在固定档案中记录了合成的书面推导。",
+      "motivation": "判定底层无向图的顶点度数一致时，哪些完整的归一化完美态转移时刻集合仍可以实现。",
+      "statement": "分类含 $0$ 且满足定理 1.1(iv) 的余弦有理性条件的有限集 $\\Lambda\\subseteq\\mathbb R/\\mathbb Z$，确定哪些集合恰为某个连通正则混合图中非平稳周期顶点的完美态转移归一化时刻全集。\n\n证明这样的可实现集合恰为含 $0$ 且满足下列条件的有限集\n$$\n\\cos(2\\pi(x-y))\\in\\mathbb Q\\qquad(x,y\\in\\Lambda).\n$$",
+      "title": "Song 问题 4：连通正则混合图的归一化转移时刻"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161707-EB09-SongQuestion4ConnectedRegularMixedTransferTimes",
+  "review_scope": {
+    "boundary_cases": "Zero arises from self-transfer. The least-return condition excludes stationary and aperiodic sources. Exact set equality allows singleton classes and irrational normalized times.",
+    "correspondence": {
+      "conclusion": "Admissibility is equivalent to there being a connected regular mixed graph whose full image of normalized real transfer times from its source is precisely the specified set.",
+      "correspondence": "The source and destination appear as column a and row b. The least return is positive by set membership. Time is divided by this return before applying the real-circle quotient.",
+      "definitions": "The target encodes Hermitian adjacency with the four allowed entries and zero diagonal. A unit-modulus entry of the matrix exponential represents coordinate-line transfer.",
+      "hypotheses": "The input has finite cardinality, contains zero and has pairwise rational cosines. The realizing graph has connected regular simple support, and its source has a least positive coordinate-line return.",
+      "reviewer": "site-review-y8pFt3Wozbz5FEy8YfuRVrzZgJCJ77z0VRRXzVSp_-Y",
+      "scope": "The review covers the connected regular branch, with periodicity at the source and arbitrary return phase. The oriented Cayley branch and global periodicity question are separate.",
+      "source_statement": "Question 4, first sentence, asks which finite subsets of the real circle containing zero and satisfying Theorem 1.1(iv) have connected regular mixed realizations."
+    },
+    "dependencies": "The statement uses Mathlib. The written answer uses the fixed Trureturing regularization with Song’s written existence and necessity implications. The fixed Lean declarations cover the regularization of an existing oriented witness.",
+    "domains": "Real times and representatives, rational cosine witnesses, real circle residues, complex matrices and a finite vertex index set agree with the manuscript and source definitions.",
+    "nonvacuity": "The two-vertex single-edge graph has regular connected support and minimum return pi. Its complete normalized schedule is zero and one half, which satisfies condition (iv).",
+    "preparer": "site-publication-89772313f8a45c578fd05fe9b24614a0bddcda14",
+    "reviewer": "site-review-y8pFt3Wozbz5FEy8YfuRVrzZgJCJ77z0VRRXzVSp_-Y",
+    "source_sha256": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8",
+    "target_digest": "50829dcf32f1ab54e3745fdb2d329713d5b1a64d8e23ae5e194d3aba858a9899"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingkun Song"
+    ],
+    "locator": "arXiv:2610.08333v1, §8, Question 4, first sentence. Theorem 1.1(iv), §1 and §2 fix admissibility, degree convention and complete normalized transfer times.",
+    "path": "README.md",
+    "prior_credit": "Xingkun Song posed this branch and proved the general mixed-graph necessity and connected oriented existence in Theorem 1.1. The Trureturing contributors established the regularization of a supplied oriented realization at the cited revision. The dossier records the complete written deduction combining these results. Lean formalizes the regularization, with the general existence premise and mixed-graph necessity supplied by Song’s written theorem.",
+    "revision": "89772313f8a45c578fd05fe9b24614a0bddcda14",
+    "sha256": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8"
+  },
+  "source_digest": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8",
+  "sources": {
+    "README.md": {
+      "sha256": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix Matrix.Norms.Operator\n\n/-- Real time modulo the minimum vertex period, rescaled to the unit circle. -/\nabbrev SongRegularMixedTimeCircle := AddCircle (1 : ℝ)\n\n/-- The finite-input and rational cosine conditions of Song's Theorem 1.1(iv). -/\ndef songRegularMixedAdmissible (Λ : Set SongRegularMixedTimeCircle) : Prop :=\n  Λ.Finite ∧ 0 ∈ Λ ∧\n    ∀ x y : ℝ, (x : SongRegularMixedTimeCircle) ∈ Λ →\n      (y : SongRegularMixedTimeCircle) ∈ Λ →\n      ∃ q : ℚ, Real.cos (2 * Real.pi * (x - y)) = (q : ℝ)\n\n/-- The allowed Hermitian adjacency matrices of finite simple unweighted mixed graphs. -/\ndef songRegularMixedAdjacency {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  Hᴴ = H ∧ (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I\n\n/-- Modulus-one transition entries are perfect state transfers, allowing any phase. -/\nnoncomputable def songRegularMixedTransfer {n : ℕ}\n    (H : Matrix (Fin n) (Fin n) ℂ) (a b : Fin n) (t : ℝ) : Prop :=\n  let U : Matrix (Fin n) (Fin n) ℂ :=\n    NormedSpace.exp ((-(t : ℂ) * Complex.I) • H)\n  ‖U b a‖ = 1\n\n/-- Realizability of the entire normalized set in a connected regular mixed graph.\nA least positive coordinate-line return implies that the source is nonstationary. -/\nnoncomputable def songRegularMixedRealizable (Λ : Set SongRegularMixedTimeCircle) : Prop := by\n  classical\n  exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (H : Matrix (Fin n) (Fin n) ℂ)\n      (a : Fin n) (d : ℕ) (T : ℝ),\n    songRegularMixedAdjacency H ∧\n    (∀ x y : Fin n, G.Adj x y ↔ H x y ≠ 0) ∧\n    G.Connected ∧ G.IsRegularOfDegree d ∧\n    IsLeast {t : ℝ | 0 < t ∧ songRegularMixedTransfer H a a t} T ∧\n    Λ = {r | ∃ t : ℝ, (∃ b : Fin n, songRegularMixedTransfer H a b t) ∧\n      ((t / T : ℝ) : SongRegularMixedTimeCircle) = r}\n\n/-- Song's Question 4, first branch: classify connected regular mixed realizations. -/\ndef wishpool_target_prop : Prop :=\n  ∀ Λ : Set SongRegularMixedTimeCircle,\n    songRegularMixedAdmissible Λ ↔ songRegularMixedRealizable Λ\n",
+    "state": "preparing",
+    "target_digest": "50829dcf32f1ab54e3745fdb2d329713d5b1a64d8e23ae5e194d3aba858a9899"
+  },
+  "target_id": "proposition"
+}
