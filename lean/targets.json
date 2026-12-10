@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161707-EB09-SongQuestion4ConnectedRegularMixedTransferTimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the finite sets $\\Lambda\\subseteq\\mathbb R/\\mathbb Z$ containing $0$ and satisfying the rational cosine condition in Theorem 1.1(iv) that occur as the entire normalized perfect state transfer time set of a nonstationary periodic vertex in a connected regular mixed graph.\n\nProve the classification that precisely the finite sets containing $0$ and satisfying\n$$\n\\cos(2\\pi(x-y))\\in\\mathbb Q\\qquad(x,y\\in\\Lambda)\n$$\nare realizable in this way.",
+          "title": "Song’s Question 4 on normalized transfer times of connected regular mixed graphs",
+          "value": "The classification determines which complete transfer schedules can persist under a uniform underlying degree constraint, including irrational normalized times and singleton classes. It requires control of every transfer time and the least positive return."
+        },
+        "zh": {
+          "statement": "分类含 $0$ 且满足定理 1.1(iv) 的余弦有理性条件的有限集 $\\Lambda\\subseteq\\mathbb R/\\mathbb Z$，确定哪些集合恰为某个连通正则混合图中非平稳周期顶点的完美态转移归一化时刻全集。\n\n证明这样的可实现集合恰为含 $0$ 且满足下列条件的有限集\n$$\n\\cos(2\\pi(x-y))\\in\\mathbb Q\\qquad(x,y\\in\\Lambda).\n$$",
+          "title": "Song 问题 4：连通正则混合图的归一化转移时刻",
+          "value": "该分类刻画底层图度数一致时能够实现的完整转移时刻集合，涵盖无理归一化时刻和单点完全转移类，并要求控制所有转移时刻及最小正回归周期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xingkun Song"
+        ],
+        "locator": "arXiv:2610.08333v1, §8, Question 4, first sentence. Theorem 1.1(iv), §1 and §2 fix admissibility, degree convention and complete normalized transfer times.",
+        "path": "README.md",
+        "prior_credit": "Xingkun Song posed this branch and proved the general mixed-graph necessity and connected oriented existence in Theorem 1.1. The Trureturing contributors established the regularization of a supplied oriented realization at the cited revision. The dossier records the complete written deduction combining these results. Lean formalizes the regularization, with the general existence premise and mixed-graph necessity supplied by Song’s written theorem.",
+        "revision": "89772313f8a45c578fd05fe9b24614a0bddcda14",
+        "sha256": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8"
+      },
+      "state": "preparing",
+      "target_digest": "50829dcf32f1ab54e3745fdb2d329713d5b1a64d8e23ae5e194d3aba858a9899"
+    }
+  }
 }
