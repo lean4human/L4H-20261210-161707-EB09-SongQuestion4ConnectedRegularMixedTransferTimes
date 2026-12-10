@@ -24,6 +24,30 @@
           "value": "该分类刻画底层图度数一致时能够实现的完整转移时刻集合，涵盖无理归一化时刻和单点完全转移类，并要求控制所有转移时刻及最小正回归周期。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero arises from self-transfer. The least-return condition excludes stationary and aperiodic sources. Exact set equality allows singleton classes and irrational normalized times.",
+        "correspondence": {
+          "conclusion": "Admissibility is equivalent to there being a connected regular mixed graph whose full image of normalized real transfer times from its source is precisely the specified set.",
+          "correspondence": "The source and destination appear as column a and row b. The least return is positive by set membership. Time is divided by this return before applying the real-circle quotient.",
+          "definitions": "The target encodes Hermitian adjacency with the four allowed entries and zero diagonal. A unit-modulus entry of the matrix exponential represents coordinate-line transfer.",
+          "hypotheses": "The input has finite cardinality, contains zero and has pairwise rational cosines. The realizing graph has connected regular simple support, and its source has a least positive coordinate-line return.",
+          "reviewer": "site-review-y8pFt3Wozbz5FEy8YfuRVrzZgJCJ77z0VRRXzVSp_-Y",
+          "scope": "The review covers the connected regular branch, with periodicity at the source and arbitrary return phase. The oriented Cayley branch and global periodicity question are separate.",
+          "source_statement": "Question 4, first sentence, asks which finite subsets of the real circle containing zero and satisfying Theorem 1.1(iv) have connected regular mixed realizations."
+        },
+        "dependencies": "The statement uses Mathlib. The written answer uses the fixed Trureturing regularization with Song’s written existence and necessity implications. The fixed Lean declarations cover the regularization of an existing oriented witness.",
+        "domains": "Real times and representatives, rational cosine witnesses, real circle residues, complex matrices and a finite vertex index set agree with the manuscript and source definitions.",
+        "evidence": {
+          "audit_sha256": "1da193cfd996a0dd27dc239c70e2f46304874c7dbb4280f7c29f8ddbe042421a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "781bc2bdda62bcc94a6419f2a1c906f6e9d0b738014ac54f7b5630ca5f66ff5b"
+        },
+        "nonvacuity": "The two-vertex single-edge graph has regular connected support and minimum return pi. Its complete normalized schedule is zero and one half, which satisfies condition (iv).",
+        "preparer": "site-publication-89772313f8a45c578fd05fe9b24614a0bddcda14",
+        "reviewer": "site-review-y8pFt3Wozbz5FEy8YfuRVrzZgJCJ77z0VRRXzVSp_-Y",
+        "source_sha256": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8",
+        "target_digest": "50829dcf32f1ab54e3745fdb2d329713d5b1a64d8e23ae5e194d3aba858a9899"
+      },
       "source": {
         "authors": [
           "Xingkun Song"
@@ -34,7 +58,7 @@
         "revision": "89772313f8a45c578fd05fe9b24614a0bddcda14",
         "sha256": "89f5efe65175e4c335d45f4fe7a36fb8c3a9b2271e6b359f48bf7cddbf0f62b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "50829dcf32f1ab54e3745fdb2d329713d5b1a64d8e23ae5e194d3aba858a9899"
     }
   }
